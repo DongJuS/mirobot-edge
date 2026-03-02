@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\didsu\workspace\mirobot-edge\demo_simulate.py", line 159, in <module>
+    asyncio.run(main_simulate())
+  File "C:\Users\didsu\miniconda3\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\didsu\miniconda3\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\didsu\miniconda3\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\didsu\workspace\mirobot-edge\demo_simulate.py", line 83, in main_simulate
+    from mirobot_gateway.modbus_server import ModbusTCPServer
+  File "C:\Users\didsu\workspace\mirobot-edge\mirobot_gateway\modbus_server.py", line 30, in <module>
+    from pymodbus.server import StartAsyncTcpServer
+ModuleNotFoundError: No module named 'pymodbus'

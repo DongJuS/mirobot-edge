@@ -1,0 +1,32 @@
+# Mirobot Edge Gateway - Python Dependencies
+# Python >= 3.10 required
+
+# Serial Communication
+pyserial==3.5
+
+# Modbus TCP Server
+pymodbus==3.6.4
+
+# Async HTTP (for LLM API calls)
+httpx==0.27.0
+aiohttp==3.9.5
+
+# LLM SDKs
+anthropic==0.28.0
+openai==1.35.0
+
+# Data Processing
+pydantic==2.7.4
+numpy==1.26.4
+
+# Configuration
+python-dotenv==1.0.1
+pyyaml==6.0.1
+
+# Logging & Monitoring
+structlog==24.2.0
+rich==13.7.1
+
+# Testing
+pytest==8.2.2
+pytest-asyncio==0.23.7

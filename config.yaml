@@ -1,0 +1,69 @@
+# =============================================
+# Mirobot Edge Gateway - System Configuration
+# =============================================
+
+mirobot:
+  # Joint limits (degrees)
+  joint_limits:
+    j1: { min: -180, max: 180 }
+    j2: { min: -90,  max: 90  }
+    j3: { min: -120, max: 120 }
+    j4: { min: -180, max: 180 }
+    j5: { min: -90,  max: 90  }
+    j6: { min: -180, max: 180 }
+  # Gripper limits (mm)
+  gripper: { min: 0, max: 35 }
+  # Speed limit (mm/s)
+  max_speed: 2000
+
+modbus:
+  # Holding Register Map (40001 base = address 0)
+  register_map:
+    # Joint angles (scaled x100, stored as signed 16-bit)
+    joint1_angle:    { address: 0,  description: "J1 angle x100 (deg)" }
+    joint2_angle:    { address: 1,  description: "J2 angle x100 (deg)" }
+    joint3_angle:    { address: 2,  description: "J3 angle x100 (deg)" }
+    joint4_angle:    { address: 3,  description: "J4 angle x100 (deg)" }
+    joint5_angle:    { address: 4,  description: "J5 angle x100 (deg)" }
+    joint6_angle:    { address: 5,  description: "J6 angle x100 (deg)" }
+    # End-effector position (scaled x10, mm)
+    ee_x:            { address: 6,  description: "End-effector X x10 (mm)" }
+    ee_y:            { address: 7,  description: "End-effector Y x10 (mm)" }
+    ee_z:            { address: 8,  description: "End-effector Z x10 (mm)" }
+    # End-effector orientation (scaled x100, deg)
+    ee_roll:         { address: 9,  description: "End-effector Roll x100 (deg)" }
+    ee_pitch:        { address: 10, description: "End-effector Pitch x100 (deg)" }
+    ee_yaw:          { address: 11, description: "End-effector Yaw x100 (deg)" }
+    # Gripper (mm x10)
+    gripper_pos:     { address: 12, description: "Gripper position x10 (mm)" }
+    # Status flags (bitmask)
+    status_flags:    { address: 13, description: "Status: bit0=connected, bit1=moving, bit2=error" }
+    # Timestamps (Unix time low/high 16-bit words)
+    timestamp_low:   { address: 14, description: "Timestamp low 16-bit" }
+    timestamp_high:  { address: 15, description: "Timestamp high 16-bit" }
+    # LLM command status
+    llm_cmd_status:  { address: 16, description: "LLM command status: 0=idle,1=processing,2=done,3=error" }
+    # Reserved for expansion
+    reserved_start:  { address: 17, description: "Reserved (17-29)" }
+
+  total_registers: 30
+  register_base: 40001
+
+llm:
+  system_prompt: |
+    당신은 Mirobot 6축 로봇팔을 제어하는 전문 AI입니다.
+    사용자의 자연어 명령을 받아 정확한 로봇 관절 제어 명령으로 변환합니다.
+
+    규칙:
+    1. 항상 JSON 형식으로 응답하세요
+    2. 관절 각도는 도(degree) 단위로 지정하세요
+    3. 안전 한계를 절대 초과하지 마세요
+    4. 모호한 명령은 가장 안전한 방향으로 해석하세요
+
+    Mirobot 관절 정보:
+    - J1: 베이스 회전 (-180~180도)
+    - J2: 어깨 (-90~90도)
+    - J3: 팔꿈치 (-120~120도)
+    - J4: 전완 회전 (-180~180도)
+    - J5: 손목 (-90~90도)
+    - J6: 손 회전 (-180~180도)
